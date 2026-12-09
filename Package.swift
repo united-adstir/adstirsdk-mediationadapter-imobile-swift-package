@@ -9,12 +9,16 @@ let package = Package(
     products: [
         .library(
             name: "AdstirAdsMediationAdapterIMobile",
-            targets: ["AdstirAdsMediationAdapterIMobileTarget", "IMobileSDK"]),
+            targets: ["AdstirAdsMediationAdapterIMobileTarget"]),
     ],
     dependencies: [
         .package(
             url: "https://github.com/united-adstir/adstirsdk-swift-package.git",
-            exact: "2.17.9"
+            exact: "2.17.10"
+        ),
+        .package(
+            url: "https://github.com/imobile/adnw-sdk-ios.git",
+            exact: "2.3.4"
         ),
     ],
     targets: [
@@ -23,18 +27,14 @@ let package = Package(
             dependencies: [
                 .target(name: "IMobileAdapter"),
                 .product(name: "AdstirAds", package: "adstirsdk-swift-package"),
+                .product(name: "ImobileSdkAds", package: "adnw-sdk-ios"),
             ],
             path: "Sources/AdstirSDKMediationAdapterIMobile-Swift-Package"
         ),
         .binaryTarget(
             name: "IMobileAdapter",
-            url: "https://dl.ad-stir.com/sdk/spm/2.17.9/AdstirAdsMediationAdapterIMobile.xcframework.zip",
-            checksum: "7047c1563899b5ce8750810018e29f0701a2fc69b8125fdd94542ac929c427a7"
-        ),
-        .binaryTarget(
-            name: "IMobileSDK",
-            url: "https://github.com/imobile/adnw-sdk-ios/releases/download/v2.3.4/ImobileSdkAds.xcframework.zip",
-            checksum: "6085707cdbc5520b4c61df617f372ca60102b13c34485ba7205323a8cc966dc7"
+            url: "https://dl.ad-stir.com/sdk/spm/2.17.10/AdstirAdsMediationAdapterIMobile.xcframework.zip",
+            checksum: "472cfa50e4c379facb1001e84165182012959dbc252bc709f0aad5dc28e0f54d"
         ),
     ]
 )
